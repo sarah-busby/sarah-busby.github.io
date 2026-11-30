@@ -1,15 +1,15 @@
 ---
 title: "Prioritizing Potential Aquaculture"
 description: "Identifying Suitable Zones for Aquaculture Species" 
-date: 11-24-2026
+date: 11-30-2026
 categories: [Quarto, R, MEDS, Geospatial]
 bibliography: references.bib
 citation: 
     url: https://sarah-busby.github.io/posts/2026-11-24-prioritizing-aquaculture
-image: ../images/sunset.JPG
+image: thumbnail/wdfw-oyster-farm.webp
 draft: false # true would mean it keeps file but doesn't render it
 ---
-
+![Photo by Washington Department of Fish & Wildlife](thumbnail/wdfw-oyster-farm.webp)
 ## Background
 Marine aquaculture may prove a more sustainable protein source than land-based meat production [@gentry2017mapping].
 

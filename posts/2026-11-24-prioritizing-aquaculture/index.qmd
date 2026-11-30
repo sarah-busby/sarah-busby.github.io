@@ -10,6 +10,7 @@ image: thumbnail/wdfw-oyster-farm.webp
 draft: false # true would mean it keeps file but doesn't render it
 ---
 ![Photo by Washington Department of Fish & Wildlife](thumbnail/wdfw-oyster-farm.webp)
+
 ## Background
 Marine aquaculture may prove a more sustainable protein source than land-based meat production [@gentry2017mapping].
 

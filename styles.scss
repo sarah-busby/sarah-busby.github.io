@@ -23,3 +23,19 @@ $code-bg: $cream;          // inline code background
 $code-color: $olive;      // inline code text
 
 /*-- scss:rules --*/
+.tippy-box[data-theme~="quarto"] {
+  z-index: 9999 !important;
+}
+
+div[data-tippy-root] {
+  z-index: 9999 !important;
+}
+
+#quarto-margin-sidebar {
+  z-index: 1 !important;
+}
+
+main.content {
+  position: relative;
+  z-index: 2 !important;
+}

@@ -1,6 +1,6 @@
 ---
-title: "Prioritizing Potential Aquaculture"
-description: "Building a function to identifying suitable zones for aquaculture species" 
+title: "Prioritizing Potential Areas for Aquaculture"
+description: "Building a function to identify suitable zones for aquaculture species" 
 date: 12-02-2026
 categories: [Quarto, R, MEDS, Geospatial]
 bibliography: references.bib
@@ -8,20 +8,25 @@ citation:
     url: https://sarah-busby.github.io/posts/2026-11-24-prioritizing-aquaculture
 image: thumbnail/wdfw-oyster-farm.webp
 draft: false
+code-annotations: select
 ---
 ![Photo by [Washington Department of Fish & Wildlife](https://wdfw.wa.gov/species-habitats/species/ostrea-lurida)](thumbnail/wdfw-oyster-farm.webp)
 
 ## Background
-Marine aquaculture may prove a more sustainable protein source than land-based meat production [@gentry2017mapping].
+As the global population rises and protein demand increases, marine aquaculture may prove a more sustainable protein source than land-based meat production [@gentry2017mapping]. Still, despite the potential of marine aquaculture, more work is needed to characterize and identify potential growing areas. 
 
-## Research Question
-This analysis aims to determine priority zones for potential aquaculture species along the West Coast based on suitable area for those species. This analysis will map priority zones for oyster and red abalone species. However, the function created can assess zones for many marine species given a species' suitable range of sea surface temperature and ocean depth.
+## Research Statement
+In this project, I develop a workflow to assess priority exclusive economic zones (EEZs) along the West Coast of the United States for potential aquaculture species based on the amount of suitable growing area. Suitable habitat is characterized as areas with appropriate average sea surface temperature (SST) and ocean depth for a given species. This analysis will map priority zones for oyster and red abalone species, and provide a workflow to assess zones for other marine species given a species' suitable range of sea surface temperature and depth.
+
+## About the data
+The SST data for the analysis was generated from [NOAA’s 5km Daily Global Satellite Sea Surface Temperature Anomaly v3.1](https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php) and averaged across 5 years from 2008-2012. Bathymetry data characterizing the ocean's depth was collected from [General Bathymetric Chart of the Oceans (GEBCO)](https://www.gebco.net/data-products/gridded-bathymetry-data#area). The EEZ shapefiles were downloaded from [Marineregions.org](https://www.marineregions.org/eez.php). Finally, suitable SST and depth for the aquaculture species were obtained from [Sea Life Base](https://www.sealifebase.ca/search.php). All the above data can be accessed from Google Drive as a zip file [here](https://drive.google.com/file/d/1u-iwnPDbe6ZK7wSFVMI-PpCKaRQ3RVmg/view?usp=sharing).
 
 ## Preparing Data
 
-### Load packages
+### Import packages
 ```{r}
 #| output: false
+#| code-summary: "Load packages"
 #| code-fold: true
 # Load libraries
 library(terra)
@@ -31,12 +36,13 @@ library(sf)
 library(here)
 ```
 
-### Import data
-Import shapefile of the EEZ boundaries, depth, and SST data from 2008-2012. 
+### Load data
+The shapefile of the EEZ boundaries, depth raster, and SST rasters from 2008-2012 are loaded in. 
 
 ```{r}
 #| output: false
 #| code-fold: true
+#| code-summary: "Read data"
 # Read in West Coast EEZ shapefile
 eez <- st_read(here("posts/2026-11-24-prioritizing-aquaculture/data/wc_regions_clean.shp"))
 
@@ -62,7 +68,7 @@ if(!same.crs(eez, sst_stack)){
 ```
 
 ### Process data
-Sea surface temperature across 2008-2012 will be averaged to find the mean SST for that area. This average will be compared against the species' suitable SST range. Since the SST data is recorded in Kelvin, it will also be converted to Celcius.
+Sea surface temperature across 2008-2012 are averaged to find the mean SST for that area. This average is compared against the species' suitable SST range. Since the SST data is recorded in Kelvin, it will also be converted to Celcius.
 
 ```{r}
 # Find mean SST across 2008-2012
@@ -72,12 +78,17 @@ sst_mean <- app(sst_stack, fun = mean, na.rm = TRUE)
 sst_mean <- sst_mean - 273.15
 ```
 
-Next, the depth raster will be cropped to the same extent as SST data.
+Next, the depth raster is cropped to the same extent as SST data.
 
 ```{r}
 # Crop depth raster to match extent of SST
 depth <- crop(depth, ext(sst_mean))
+```
 
+Now that the extents of both rasters match, the resolutions are compared.
+```{r}
+#| code-fold: true
+#| code-summary: "Compare resolutions"
 # Compare depth resolution to SST data
 cat("SST Resolution:", res(sst_mean), "\n")
 cat("Depth Resolution:", res(depth), "\n")
@@ -88,7 +99,11 @@ Since `sst_mean` is at a courser resolution than `depth`, `depth` will be resamp
 ```{r}
 # Resample depth to resolution of SST 
 depth <- resample(depth, sst_mean, method = "bilinear")
+```
 
+```{r}
+#| code-fold: true
+#| code-summary: "Check rasters match"
 # Check resolution, extent, and CRSs match
 if(!all(res(depth) == res(sst_mean))){
   warning("Resolutions do not match.")
@@ -126,6 +141,8 @@ With a clean raster of depth and sst data for the region, the next steps are to 
 
 The output is a map of the West Coast with priority EEZ regions for potential aquaculture shaded by the amount of suitable area for the given species within each zone.
 
+The function definition below is annotated to highlight the steps of the analysis.
+
 ```{r}
 # Define function for visualizing eez priority zones for aquaculture
 
@@ -135,47 +152,47 @@ priority_eez <- function(species, temp_min, temp_max,
                         ) {
 
     # Define rcl for suitable depth & temp
-    rcl_depth <- matrix(c(
+    rcl_depth <- matrix(c(         # <1>
         -Inf,      depth_min, 0,   
         depth_min, depth_max, 1,   
         depth_max, Inf,       0    
     ), ncol = 3, byrow = TRUE)
 
-    rcl_temp <- matrix(c(
-        -Inf,     temp_min, 0,   
+    rcl_temp <- matrix(c(          # <2>
+        -Inf,     temp_min, 0,    
         temp_min, temp_max, 1,   
         temp_max, Inf,      0    
     ), ncol = 3, byrow = TRUE)
 
     # Reclassify depth and temp areas to suitable (1) or not (0) for species
-    habitat_depth <- classify(depth_sst_rast[[1]], rcl = rcl_depth)
+    habitat_depth <- classify(depth_sst_rast[[1]], rcl = rcl_depth) # <3>
     habitat_temp <- classify(depth_sst_rast[[2]], rcl = rcl_temp)
 
     # Create raster of habitat with suitable depth and temp
-    species_habitat <- habitat_depth * habitat_temp
+    species_habitat <- habitat_depth * habitat_temp   # <4>
     levels(species_habitat) <- data.frame(
         value = 0:1,
         label = c("Not Suitable", "Suitable")
     )
 
     # Turn suitable habitat into area km2 (instead of degrees)
-    habitat_cell_size <- cellSize(species_habitat, unit = 'km')
+    habitat_cell_size <- cellSize(species_habitat, unit = 'km')  #<5>
     suitable_area = species_habitat * habitat_cell_size
     names(suitable_area) <- "suitable_area_km2"
 
     # Rasterize eez regions
-    eez_rast <- rasterize(eez, species_habitat, field = 'rgn')
+    eez_rast <- rasterize(eez, species_habitat, field = 'rgn')  # <6>
 
     # Calculate priority eez by most suitable area
-    eez_priority = zonal(suitable_area, eez_rast, fun = 'sum', na.rm = TRUE)
+    eez_priority = zonal(suitable_area, eez_rast, fun = 'sum', na.rm = TRUE) # <7>
 
-    # Join geometry to eez_priority zones
-    eez_priority_zones <- eez |> 
+    # Join geometry to eez_priority zones 
+    eez_priority_zones <- eez |>               # <8>
       left_join(eez_priority, by = "rgn")
     
     # Create map for priority eez zones
-    title <- paste("Priority EEZ for", species, "\nbased on suitable habitat area")
-    eez_map <- tm_basemap(server = "Esri.OceanBasemap") +
+    title <- paste("Priority EEZ for", species, "\nbased on suitable habitat area") 
+    eez_map <- tm_basemap(server = "Esri.OceanBasemap") +  # <9>
                 tm_graticules(alpha=0.75) +
                 tm_shape(eez_priority_zones) +
                 tm_polygons(fill='suitable_area_km2',
@@ -194,6 +211,16 @@ priority_eez <- function(species, temp_min, temp_max,
     return(eez_map) 
 }
 ```
+1. First, a reclassification table (rcl) is created based on the maximum and minimum suitable depth. Suitable depth is assigned 1, depth outside of the range is assigned 0  
+2. A second rcl is defined for the maximum and minimum depth  
+3. The depth and temperature raster layers are reclassified according to the respective rcl
+4. Suitable habitat is determined by multiplying the rasters together. Values are relabeled "Not Suitable" (0) or "Suitable" (1)
+5. Suitable area is calculated in kilometers
+6. The EEZ data is converted from a vector to a raster matching the species habitat specifications
+7. Priority zones are calculated by the most suitable area within each region
+8. The calculated suitable area is joined to the eez geometry for mapping
+9. The priority eez zones and suitable area are plotted onto a basemap
+
 
 ## Calculate priority EEZ regions for oyster aquaculture
 For oysters, research has shown that optimal growing conditions for oysters are a sea surface temperature of 11-30°C and depth of 0-70 meters below sea level.
@@ -201,6 +228,7 @@ For oysters, research has shown that optimal growing conditions for oysters are 
 ```{r}
 #| warning: false
 #| message: false
+ 
 
 priority_eez(species='oyster',
                          temp_min = 11, temp_max = 30, 
@@ -233,4 +261,14 @@ From the oyster map, the Central California coast appears to be the highest prio
 The red abalone map suggests the Washington coast is the highest priority EEZ, with over 2,000 square kilometers of suitable area for red abalone species. The Central Californian coast ranks second with over 1,500 square km. 
 
 ### Map Limitations & Future Directions
-It is important to note, suitable habitat was determined solely by appropriate sea surface temperature and depth. While this is an initial step towards assessing places of interest for marine aquaculture, it does not take into account other limiting factors like the species impact on the local habitat, who owns the coastline/waters with suitable habitat, and the protected status of the area (e.g. MPAs). Future directions of the project could be incorporating these other factors into determining priority locations for aquaculture at a finer scale.
+It is important to note, suitable habitat was determined solely by appropriate sea surface temperature and depth. While this is an initial step towards assessing places of interest for marine aquaculture, it does not take into account other limiting factors like the species impact on the local habitat, who owns the coastline/waters with suitable habitat, and the protected status of the area (e.g. MPAs). For example, the model highlights Washington Coast's as having the most area of suitable habitat for red abalone, but it does not account for the fact that Washington is outside of the red abalone's native range. Potential affects for the native, endangered Pinto abalone would have to be taken into consideration before introducing red abalone aquaculture (@wdfwpinto). Future directions of the project could be incorporating these other factors into determining priority locations for aquaculture at a finer scale.
+
+## Data Citations
+
+Flanders Marine Institute. (2026). Maritime boundaries: Exclusive Economic Zones (EEZ). Marine Regions. https://www.marineregions.org/eez.php
+
+GEBCO Bathymetric Compilation Group 2026. (2026). The GEBCO_2026 Grid: A continuous terrain model for oceans and land at 15 arc-second intervals. https://www.gebco.net/data-products/gridded-bathymetry-data#area
+
+National Oceanic and Atmospheric Administration, Coral Reef Watch. (2018). NOAA Coral Reef Watch Daily 5km Satellite Coral Bleaching Heat Stress SST Anomaly Product (Version 3.1). https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php
+
+Palomares, M. L. D., & Pauly, D. (Eds.). (2026). SeaLifeBase. https://www.sealifebase.ca/search.php

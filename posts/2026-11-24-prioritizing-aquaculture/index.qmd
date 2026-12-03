@@ -8,7 +8,7 @@ citation:
     url: https://sarah-busby.github.io/posts/2026-11-24-prioritizing-aquaculture
 image: thumbnail/wdfw-oyster-farm.webp
 draft: false
-code-annotations: select
+code-annotations: hover
 ---
 ![Photo by [Washington Department of Fish & Wildlife](https://wdfw.wa.gov/species-habitats/species/ostrea-lurida)](thumbnail/wdfw-oyster-farm.webp)
 

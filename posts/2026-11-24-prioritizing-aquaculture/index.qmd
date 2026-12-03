@@ -1,15 +1,15 @@
 ---
 title: "Prioritizing Potential Aquaculture"
-description: "Identifying Suitable Zones for Aquaculture Species" 
-date: 11-30-2026
+description: "Building a function to identifying suitable zones for aquaculture species" 
+date: 12-02-2026
 categories: [Quarto, R, MEDS, Geospatial]
 bibliography: references.bib
 citation: 
     url: https://sarah-busby.github.io/posts/2026-11-24-prioritizing-aquaculture
 image: thumbnail/wdfw-oyster-farm.webp
-draft: false # true would mean it keeps file but doesn't render it
+draft: false
 ---
-![Photo by Washington Department of Fish & Wildlife](thumbnail/wdfw-oyster-farm.webp)
+![Photo by [Washington Department of Fish & Wildlife](https://wdfw.wa.gov/species-habitats/species/ostrea-lurida)](thumbnail/wdfw-oyster-farm.webp)
 
 ## Background
 Marine aquaculture may prove a more sustainable protein source than land-based meat production [@gentry2017mapping].
@@ -171,19 +171,21 @@ priority_eez <- function(species, temp_min, temp_max,
 
     # Join geometry to eez_priority zones
     eez_priority_zones <- eez |> 
-        left_join(eez_priority, by = "rgn")
-
+      left_join(eez_priority, by = "rgn")
+    
     # Create map for priority eez zones
     title <- paste("Priority EEZ for", species, "\nbased on suitable habitat area")
-    eez_map <- tm_basemap(server = "Esri.OceanTopoMap") +
+    eez_map <- tm_basemap(server = "Esri.OceanBasemap") +
                 tm_graticules(alpha=0.75) +
                 tm_shape(eez_priority_zones) +
                 tm_polygons(fill='suitable_area_km2',
                             fill_alpha=0.5,
                             fill.scale = tm_scale_continuous(values='brewer.blues'),
-                            fill.legend = tm_legend(title="Suitable area in EEZ \n(km^2)")
-                        ) +
+                            fill.legend = tm_legend(title="Suitable area in EEZ \n(km²)")) +
                 tm_text('rgn_key') +
+                tm_shape(species_habitat) +
+                tm_raster(col.scale = tm_scale_categorical(levels = "Suitable", values = "#f7f319", value.na="#00000000"),
+                          col.legend = tm_legend("Habitat status", na.show = FALSE)) +
                 tm_title_out(title, position = tm_pos_out("center", "top", pos.v = "bottom")) +
                 tm_compass(position = c("left", "bottom")) +
                 tm_layout(scale = 0.75)
@@ -199,6 +201,7 @@ For oysters, research has shown that optimal growing conditions for oysters are 
 ```{r}
 #| warning: false
 #| message: false
+
 priority_eez(species='oyster',
                          temp_min = 11, temp_max = 30, 
                          depth_min = -70, depth_max = 0,

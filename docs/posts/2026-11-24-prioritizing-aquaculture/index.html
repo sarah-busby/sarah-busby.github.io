@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Sarah Busby">
-<meta name="dcterms.date" content="2026-11-30">
-<meta name="description" content="Identifying Suitable Zones for Aquaculture Species">
+<meta name="dcterms.date" content="2026-12-02">
+<meta name="description" content="Building a function to identifying suitable zones for aquaculture species">
 
 <title>Prioritizing Potential Aquaculture – Sarah Busby</title>
 <style>
@@ -179,7 +179,7 @@ div.csl-indent {
       <h1 class="title">Prioritizing Potential Aquaculture</h1>
                   <div>
         <div class="description">
-          Identifying Suitable Zones for Aquaculture Species
+          Building a function to identifying suitable zones for aquaculture species
         </div>
       </div>
                           <div class="quarto-categories">
@@ -213,7 +213,7 @@ div.csl-indent {
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">November 30, 2026</p>
+        <p class="date">December 2, 2026</p>
       </div>
     </div>
     
@@ -259,7 +259,7 @@ div.csl-indent {
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="thumbnail/wdfw-oyster-farm.webp" class="img-fluid figure-img"></p>
-<figcaption>Photo by Washington Department of Fish &amp; Wildlife</figcaption>
+<figcaption>Photo by <a href="https://wdfw.wa.gov/species-habitats/species/ostrea-lurida">Washington Department of Fish &amp; Wildlife</a></figcaption>
 </figure>
 </div>
 <section id="background" class="level2">
@@ -467,26 +467,28 @@ div.csl-indent {
 <span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Join geometry to eez_priority zones</span></span>
 <span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>    eez_priority_zones <span class="ot">&lt;-</span> eez <span class="sc">|&gt;</span> </span>
-<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>        <span class="fu">left_join</span>(eez_priority, <span class="at">by =</span> <span class="st">"rgn"</span>)</span>
-<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>      <span class="fu">left_join</span>(eez_priority, <span class="at">by =</span> <span class="st">"rgn"</span>)</span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Create map for priority eez zones</span></span>
 <span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a>    title <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"Priority EEZ for"</span>, species, <span class="st">"</span><span class="sc">\n</span><span class="st">based on suitable habitat area"</span>)</span>
-<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>    eez_map <span class="ot">&lt;-</span> <span class="fu">tm_basemap</span>(<span class="at">server =</span> <span class="st">"Esri.OceanTopoMap"</span>) <span class="sc">+</span></span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a>    eez_map <span class="ot">&lt;-</span> <span class="fu">tm_basemap</span>(<span class="at">server =</span> <span class="st">"Esri.OceanBasemap"</span>) <span class="sc">+</span></span>
 <span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_graticules</span>(<span class="at">alpha=</span><span class="fl">0.75</span>) <span class="sc">+</span></span>
 <span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_shape</span>(eez_priority_zones) <span class="sc">+</span></span>
 <span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_polygons</span>(<span class="at">fill=</span><span class="st">'suitable_area_km2'</span>,</span>
 <span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>                            <span class="at">fill_alpha=</span><span class="fl">0.5</span>,</span>
 <span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a>                            <span class="at">fill.scale =</span> <span class="fu">tm_scale_continuous</span>(<span class="at">values=</span><span class="st">'brewer.blues'</span>),</span>
-<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>                            <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title=</span><span class="st">"Suitable area in EEZ </span><span class="sc">\n</span><span class="st">(km^2)"</span>)</span>
-<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a>                        ) <span class="sc">+</span></span>
-<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_text</span>(<span class="st">'rgn_key'</span>) <span class="sc">+</span></span>
-<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_title_out</span>(title, <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">"center"</span>, <span class="st">"top"</span>, <span class="at">pos.v =</span> <span class="st">"bottom"</span>)) <span class="sc">+</span></span>
-<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"bottom"</span>)) <span class="sc">+</span></span>
-<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_layout</span>(<span class="at">scale =</span> <span class="fl">0.75</span>)</span>
-<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Return value</span></span>
-<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(eez_map) </span>
-<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>                            <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title=</span><span class="st">"Suitable area in EEZ </span><span class="sc">\n</span><span class="st">(km^2)"</span>)) <span class="sc">+</span></span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_text</span>(<span class="st">'rgn_key'</span>) <span class="sc">+</span></span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_shape</span>(species_habitat) <span class="sc">+</span></span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_raster</span>(<span class="at">col.scale =</span> <span class="fu">tm_scale_categorical</span>(<span class="at">levels =</span> <span class="st">"Suitable"</span>, <span class="at">values =</span> <span class="st">"#f7f319"</span>, <span class="at">value.na=</span><span class="st">"#00000000"</span>),</span>
+<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a>                          <span class="at">col.legend =</span> <span class="fu">tm_legend</span>(<span class="st">"Habitat status"</span>, <span class="at">na.show =</span> <span class="cn">FALSE</span>)) <span class="sc">+</span></span>
+<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_title_out</span>(title, <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">"center"</span>, <span class="st">"top"</span>, <span class="at">pos.v =</span> <span class="st">"bottom"</span>)) <span class="sc">+</span></span>
+<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"bottom"</span>)) <span class="sc">+</span></span>
+<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_layout</span>(<span class="at">scale =</span> <span class="fl">0.75</span>)</span>
+<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Return value</span></span>
+<span id="cb10-65"><a href="#cb10-65" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(eez_map) </span>
+<span id="cb10-66"><a href="#cb10-66" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="calculate-priority-eez-regions-for-oyster-aquaculture" class="level2">
@@ -554,13 +556,13 @@ Gentry, Rebecca R., Halley E. Froehlich, Dietmar Grimm, et al. 2017. <span>“Ma
 </div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{busby2026,
   author = {Busby, Sarah},
   title = {Prioritizing {Potential} {Aquaculture}},
-  date = {2026-11-30},
+  date = {2026-12-02},
   url = {https://sarah-busby.github.io/posts/2026-11-24-prioritizing-aquaculture},
   langid = {en}
 }
 </code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre><div class="quarto-appendix-secondary-label">For attribution, please cite this work as:</div><div id="ref-busby2026" class="csl-entry quarto-appendix-citeas" role="listitem">
 Busby, Sarah. 2026. <span>“Prioritizing Potential Aquaculture.”</span>
-November 30. <a href="https://sarah-busby.github.io/posts/2026-11-24-prioritizing-aquaculture">https://sarah-busby.github.io/posts/2026-11-24-prioritizing-aquaculture</a>.
+December 2. <a href="https://sarah-busby.github.io/posts/2026-11-24-prioritizing-aquaculture">https://sarah-busby.github.io/posts/2026-11-24-prioritizing-aquaculture</a>.
 </div></div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

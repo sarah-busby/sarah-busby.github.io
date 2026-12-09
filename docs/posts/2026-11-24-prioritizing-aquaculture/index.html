@@ -132,6 +132,10 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
+<script src="../../site_libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="../../site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
 
 
 </head>
@@ -239,14 +243,15 @@ div.csl-indent {
   <li><a href="#process-data" id="toc-process-data" class="nav-link" data-scroll-target="#process-data">Process data</a></li>
   </ul></li>
   <li><a href="#calculate-suitable-habitat-and-determine-most-suitable-eez" id="toc-calculate-suitable-habitat-and-determine-most-suitable-eez" class="nav-link" data-scroll-target="#calculate-suitable-habitat-and-determine-most-suitable-eez">Calculate suitable habitat and determine most suitable EEZ</a></li>
-  <li><a href="#calculate-priority-eez-regions-for-oyster-aquaculture" id="toc-calculate-priority-eez-regions-for-oyster-aquaculture" class="nav-link" data-scroll-target="#calculate-priority-eez-regions-for-oyster-aquaculture">Calculate priority EEZ regions for oyster aquaculture</a></li>
-  <li><a href="#calculate-priority-eez-regions-for-red-abalone-aquaculture" id="toc-calculate-priority-eez-regions-for-red-abalone-aquaculture" class="nav-link" data-scroll-target="#calculate-priority-eez-regions-for-red-abalone-aquaculture">Calculate priority EEZ regions for red abalone aquaculture</a></li>
-  <li><a href="#map-interpretation" id="toc-map-interpretation" class="nav-link" data-scroll-target="#map-interpretation">Map Interpretation</a>
+  <li><a href="#calculate-priority-eez-regions-for-oyster-aquaculture" id="toc-calculate-priority-eez-regions-for-oyster-aquaculture" class="nav-link" data-scroll-target="#calculate-priority-eez-regions-for-oyster-aquaculture">Calculate priority EEZ regions for oyster aquaculture</a>
   <ul class="collapse">
-  <li><a href="#oysters" id="toc-oysters" class="nav-link" data-scroll-target="#oysters">Oysters</a></li>
-  <li><a href="#red-abalone" id="toc-red-abalone" class="nav-link" data-scroll-target="#red-abalone">Red Abalone</a></li>
-  <li><a href="#map-limitations-future-directions" id="toc-map-limitations-future-directions" class="nav-link" data-scroll-target="#map-limitations-future-directions">Map Limitations &amp; Future Directions</a></li>
+  <li><a href="#oyster-results-interpretation" id="toc-oyster-results-interpretation" class="nav-link" data-scroll-target="#oyster-results-interpretation">Oyster Results Interpretation</a></li>
   </ul></li>
+  <li><a href="#calculate-priority-eez-regions-for-red-abalone-aquaculture" id="toc-calculate-priority-eez-regions-for-red-abalone-aquaculture" class="nav-link" data-scroll-target="#calculate-priority-eez-regions-for-red-abalone-aquaculture">Calculate priority EEZ regions for red abalone aquaculture</a>
+  <ul class="collapse">
+  <li><a href="#red-abalone-results-interpretation" id="toc-red-abalone-results-interpretation" class="nav-link" data-scroll-target="#red-abalone-results-interpretation">Red Abalone Results Interpretation</a></li>
+  </ul></li>
+  <li><a href="#map-limitations-future-directions" id="toc-map-limitations-future-directions" class="nav-link" data-scroll-target="#map-limitations-future-directions">Map Limitations &amp; Future Directions</a></li>
   <li><a href="#data-citations" id="toc-data-citations" class="nav-link" data-scroll-target="#data-citations">Data Citations</a></li>
   </ul>
 </nav>
@@ -274,7 +279,7 @@ div.csl-indent {
 </section>
 <section id="about-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="about-the-data">About the data</h2>
-<p>The SST data for the analysis was generated from <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php">NOAA’s 5km Daily Global Satellite Sea Surface Temperature Anomaly v3.1</a> and averaged across 5 years from 2008-2012. Bathymetry data characterizing the ocean’s depth was collected from <a href="https://www.gebco.net/data-products/gridded-bathymetry-data#area">General Bathymetric Chart of the Oceans (GEBCO)</a>. The EEZ shapefiles were downloaded from <a href="https://www.marineregions.org/eez.php">Marineregions.org</a>. Finally, suitable SST and depth for the aquaculture species were obtained from <a href="https://www.sealifebase.ca/search.php">Sea Life Base</a>. All the above data can be accessed from Google Drive as a zip file <a href="https://drive.google.com/file/d/1u-iwnPDbe6ZK7wSFVMI-PpCKaRQ3RVmg/view?usp=sharing">here</a>.</p>
+<p>The SST data for the analysis was generated from <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta.php">NOAA’s 5km Daily Global Satellite Sea Surface Temperature Anomaly v3.1</a> and averaged across 5 years from 2008-2012. Bathymetry data characterizing the ocean’s depth was collected from <a href="https://www.gebco.net/data-products/gridded-bathymetry-data#area">General Bathymetric Chart of the Oceans (GEBCO)</a>. The EEZ shapefiles were downloaded from <a href="https://www.marineregions.org/eez.php">Marineregions.org</a>. Finally, suitable SST and depth for the aquaculture species were obtained from <a href="https://www.sealifebase.ca/search.php">Sea Life Base</a>.</p>
 </section>
 <section id="preparing-data" class="level2">
 <h2 class="anchored" data-anchor-id="preparing-data">Preparing Data</h2>
@@ -288,7 +293,8 @@ div.csl-indent {
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tmap)</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(kableExtra)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(here)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -367,21 +373,40 @@ div.csl-indent {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check resolution, extent, and CRSs match</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="sc">!</span><span class="fu">all</span>(<span class="fu">res</span>(depth) <span class="sc">==</span> <span class="fu">res</span>(sst_mean))){</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">warning</span>(<span class="st">"Resolutions do not match."</span>)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="sc">!</span><span class="fu">ext</span>(depth) <span class="sc">==</span> <span class="fu">ext</span>(sst_mean)){</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">warning</span>(<span class="st">"Extents do not match."</span>)</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="sc">!</span><span class="fu">same.crs</span>(depth, sst_mean)){</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">warning</span>(<span class="st">"CRSs do not match."</span>)</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>}<span class="cf">else</span>{</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="st">"Resolutions match"</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Resolutions match"</code></pre>
+</div>
+<details class="code-fold">
+<summary>Check rasters match</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="sc">!</span><span class="fu">ext</span>(depth) <span class="sc">==</span> <span class="fu">ext</span>(sst_mean)){</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">warning</span>(<span class="st">"Extents do not match."</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>}<span class="cf">else</span>{</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="st">"Extents match"</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Extents match"</code></pre>
+</div>
+<details class="code-fold">
+<summary>Check rasters match</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="sc">!</span><span class="fu">same.crs</span>(depth, sst_mean)){</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">warning</span>(<span class="st">"CRSs do not match."</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>}<span class="cf">else</span>{</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="st">"CRSs match"</span>)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "CRSs match"</code></pre>
+</div>
 </div>
 <p>Now that both rasters match, they can be stacked together.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Stack depth and mean sst</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>depth_sst <span class="ot">&lt;-</span> <span class="fu">c</span>(depth, sst_mean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Stack depth and mean sst</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>depth_sst <span class="ot">&lt;-</span> <span class="fu">c</span>(depth, sst_mean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 </section>
@@ -439,114 +464,117 @@ div.csl-indent {
 </tr>
 </tbody>
 </table>
-<p>The output is a map of the West Coast with priority EEZ regions for potential aquaculture shaded by the amount of suitable area for the given species within each zone.</p>
+<p>The output is a map of the West Coast with priority EEZ regions for potential aquaculture shaded by the amount of suitable area for the given species within each zone as well as a dataframe of the total suitable area for each region.</p>
 <p>The function definition below is annotated to highlight the steps of the analysis.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-10"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-10-1"><a href="#annotated-cell-10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define function for visualizing eez priority zones for aquaculture</span></span>
-<span id="annotated-cell-10-2"><a href="#annotated-cell-10-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-10-3"><a href="#annotated-cell-10-3" aria-hidden="true" tabindex="-1"></a>priority_eez <span class="ot">&lt;-</span> <span class="cf">function</span>(species, temp_min, temp_max,</span>
-<span id="annotated-cell-10-4"><a href="#annotated-cell-10-4" aria-hidden="true" tabindex="-1"></a>                         depth_min, depth_max, </span>
-<span id="annotated-cell-10-5"><a href="#annotated-cell-10-5" aria-hidden="true" tabindex="-1"></a>                         eez, depth_sst_rast</span>
-<span id="annotated-cell-10-6"><a href="#annotated-cell-10-6" aria-hidden="true" tabindex="-1"></a>                        ) {</span>
-<span id="annotated-cell-10-7"><a href="#annotated-cell-10-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-10-8"><a href="#annotated-cell-10-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Define rcl for suitable depth &amp; temp</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="1">1</button><span id="annotated-cell-10-9" class="code-annotation-target"><a href="#annotated-cell-10-9" aria-hidden="true" tabindex="-1"></a>    rcl_depth <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(</span>
-<span id="annotated-cell-10-10"><a href="#annotated-cell-10-10" aria-hidden="true" tabindex="-1"></a>        <span class="sc">-</span><span class="cn">Inf</span>,      depth_min, <span class="dv">0</span>,   </span>
-<span id="annotated-cell-10-11"><a href="#annotated-cell-10-11" aria-hidden="true" tabindex="-1"></a>        depth_min, depth_max, <span class="dv">1</span>,   </span>
-<span id="annotated-cell-10-12"><a href="#annotated-cell-10-12" aria-hidden="true" tabindex="-1"></a>        depth_max, <span class="cn">Inf</span>,       <span class="dv">0</span>    </span>
-<span id="annotated-cell-10-13"><a href="#annotated-cell-10-13" aria-hidden="true" tabindex="-1"></a>    ), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="annotated-cell-10-14"><a href="#annotated-cell-10-14" aria-hidden="true" tabindex="-1"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="2">2</button><span id="annotated-cell-10-15" class="code-annotation-target"><a href="#annotated-cell-10-15" aria-hidden="true" tabindex="-1"></a>    rcl_temp <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(</span>
-<span id="annotated-cell-10-16"><a href="#annotated-cell-10-16" aria-hidden="true" tabindex="-1"></a>        <span class="sc">-</span><span class="cn">Inf</span>,     temp_min, <span class="dv">0</span>,    </span>
-<span id="annotated-cell-10-17"><a href="#annotated-cell-10-17" aria-hidden="true" tabindex="-1"></a>        temp_min, temp_max, <span class="dv">1</span>,   </span>
-<span id="annotated-cell-10-18"><a href="#annotated-cell-10-18" aria-hidden="true" tabindex="-1"></a>        temp_max, <span class="cn">Inf</span>,      <span class="dv">0</span>    </span>
-<span id="annotated-cell-10-19"><a href="#annotated-cell-10-19" aria-hidden="true" tabindex="-1"></a>    ), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
-<span id="annotated-cell-10-20"><a href="#annotated-cell-10-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-10-21"><a href="#annotated-cell-10-21" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Reclassify depth and temp areas to suitable (1) or not (0) for species</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="3">3</button><span id="annotated-cell-10-22" class="code-annotation-target"><a href="#annotated-cell-10-22" aria-hidden="true" tabindex="-1"></a>    habitat_depth <span class="ot">&lt;-</span> <span class="fu">classify</span>(depth_sst_rast[[<span class="dv">1</span>]], <span class="at">rcl =</span> rcl_depth)</span>
-<span id="annotated-cell-10-23"><a href="#annotated-cell-10-23" aria-hidden="true" tabindex="-1"></a>    habitat_temp <span class="ot">&lt;-</span> <span class="fu">classify</span>(depth_sst_rast[[<span class="dv">2</span>]], <span class="at">rcl =</span> rcl_temp)</span>
-<span id="annotated-cell-10-24"><a href="#annotated-cell-10-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-10-25"><a href="#annotated-cell-10-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Create raster of habitat with suitable depth and temp</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="4">4</button><span id="annotated-cell-10-26" class="code-annotation-target"><a href="#annotated-cell-10-26" aria-hidden="true" tabindex="-1"></a>    species_habitat <span class="ot">&lt;-</span> habitat_depth <span class="sc">*</span> habitat_temp</span>
-<span id="annotated-cell-10-27"><a href="#annotated-cell-10-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">levels</span>(species_habitat) <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="annotated-cell-10-28"><a href="#annotated-cell-10-28" aria-hidden="true" tabindex="-1"></a>        <span class="at">value =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>,</span>
-<span id="annotated-cell-10-29"><a href="#annotated-cell-10-29" aria-hidden="true" tabindex="-1"></a>        <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"Not Suitable"</span>, <span class="st">"Suitable"</span>)</span>
-<span id="annotated-cell-10-30"><a href="#annotated-cell-10-30" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="annotated-cell-10-31"><a href="#annotated-cell-10-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-10-32"><a href="#annotated-cell-10-32" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Turn suitable habitat into area km2 (instead of degrees)</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="5">5</button><span id="annotated-cell-10-33" class="code-annotation-target"><a href="#annotated-cell-10-33" aria-hidden="true" tabindex="-1"></a>    habitat_cell_size <span class="ot">&lt;-</span> <span class="fu">cellSize</span>(species_habitat, <span class="at">unit =</span> <span class="st">'km'</span>)</span>
-<span id="annotated-cell-10-34"><a href="#annotated-cell-10-34" aria-hidden="true" tabindex="-1"></a>    suitable_area <span class="ot">=</span> species_habitat <span class="sc">*</span> habitat_cell_size</span>
-<span id="annotated-cell-10-35"><a href="#annotated-cell-10-35" aria-hidden="true" tabindex="-1"></a>    <span class="fu">names</span>(suitable_area) <span class="ot">&lt;-</span> <span class="st">"suitable_area_km2"</span></span>
-<span id="annotated-cell-10-36"><a href="#annotated-cell-10-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-10-37"><a href="#annotated-cell-10-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Rasterize eez regions</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="6">6</button><span id="annotated-cell-10-38" class="code-annotation-target"><a href="#annotated-cell-10-38" aria-hidden="true" tabindex="-1"></a>    eez_rast <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(eez, species_habitat, <span class="at">field =</span> <span class="st">'rgn'</span>)</span>
-<span id="annotated-cell-10-39"><a href="#annotated-cell-10-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-10-40"><a href="#annotated-cell-10-40" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calculate priority eez by most suitable area</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="7">7</button><span id="annotated-cell-10-41" class="code-annotation-target"><a href="#annotated-cell-10-41" aria-hidden="true" tabindex="-1"></a>    eez_priority <span class="ot">=</span> <span class="fu">zonal</span>(suitable_area, eez_rast, <span class="at">fun =</span> <span class="st">'sum'</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="annotated-cell-10-42"><a href="#annotated-cell-10-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-10-43"><a href="#annotated-cell-10-43" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Join geometry to eez_priority zones </span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="8">8</button><span id="annotated-cell-10-44" class="code-annotation-target"><a href="#annotated-cell-10-44" aria-hidden="true" tabindex="-1"></a>    eez_priority_zones <span class="ot">&lt;-</span> eez <span class="sc">|&gt;</span></span>
-<span id="annotated-cell-10-45"><a href="#annotated-cell-10-45" aria-hidden="true" tabindex="-1"></a>      <span class="fu">left_join</span>(eez_priority, <span class="at">by =</span> <span class="st">"rgn"</span>)</span>
-<span id="annotated-cell-10-46"><a href="#annotated-cell-10-46" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="annotated-cell-10-47"><a href="#annotated-cell-10-47" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Create map for priority eez zones</span></span>
-<span id="annotated-cell-10-48"><a href="#annotated-cell-10-48" aria-hidden="true" tabindex="-1"></a>    title <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"Priority EEZ for"</span>, species, <span class="st">"</span><span class="sc">\n</span><span class="st">based on suitable habitat area"</span>) </span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="9">9</button><span id="annotated-cell-10-49" class="code-annotation-target"><a href="#annotated-cell-10-49" aria-hidden="true" tabindex="-1"></a>    eez_map <span class="ot">&lt;-</span> <span class="fu">tm_basemap</span>(<span class="at">server =</span> <span class="st">"Esri.OceanBasemap"</span>) <span class="sc">+</span></span>
-<span id="annotated-cell-10-50"><a href="#annotated-cell-10-50" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_graticules</span>(<span class="at">alpha=</span><span class="fl">0.75</span>) <span class="sc">+</span></span>
-<span id="annotated-cell-10-51"><a href="#annotated-cell-10-51" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_shape</span>(eez_priority_zones) <span class="sc">+</span></span>
-<span id="annotated-cell-10-52"><a href="#annotated-cell-10-52" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_polygons</span>(<span class="at">fill=</span><span class="st">'suitable_area_km2'</span>,</span>
-<span id="annotated-cell-10-53"><a href="#annotated-cell-10-53" aria-hidden="true" tabindex="-1"></a>                            <span class="at">fill_alpha=</span><span class="fl">0.5</span>,</span>
-<span id="annotated-cell-10-54"><a href="#annotated-cell-10-54" aria-hidden="true" tabindex="-1"></a>                            <span class="at">fill.scale =</span> <span class="fu">tm_scale_continuous</span>(<span class="at">values=</span><span class="st">'brewer.blues'</span>),</span>
-<span id="annotated-cell-10-55"><a href="#annotated-cell-10-55" aria-hidden="true" tabindex="-1"></a>                            <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title=</span><span class="st">"Suitable area in EEZ </span><span class="sc">\n</span><span class="st">(km²)"</span>)) <span class="sc">+</span></span>
-<span id="annotated-cell-10-56"><a href="#annotated-cell-10-56" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_text</span>(<span class="st">'rgn_key'</span>) <span class="sc">+</span></span>
-<span id="annotated-cell-10-57"><a href="#annotated-cell-10-57" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_shape</span>(species_habitat) <span class="sc">+</span></span>
-<span id="annotated-cell-10-58"><a href="#annotated-cell-10-58" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_raster</span>(<span class="at">col.scale =</span> <span class="fu">tm_scale_categorical</span>(<span class="at">levels =</span> <span class="st">"Suitable"</span>, <span class="at">values =</span> <span class="st">"#f7f319"</span>, <span class="at">value.na=</span><span class="st">"#00000000"</span>),</span>
-<span id="annotated-cell-10-59"><a href="#annotated-cell-10-59" aria-hidden="true" tabindex="-1"></a>                          <span class="at">col.legend =</span> <span class="fu">tm_legend</span>(<span class="st">"Habitat status"</span>, <span class="at">na.show =</span> <span class="cn">FALSE</span>)) <span class="sc">+</span></span>
-<span id="annotated-cell-10-60"><a href="#annotated-cell-10-60" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_title_out</span>(title, <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">"center"</span>, <span class="st">"top"</span>, <span class="at">pos.v =</span> <span class="st">"bottom"</span>)) <span class="sc">+</span></span>
-<span id="annotated-cell-10-61"><a href="#annotated-cell-10-61" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"left"</span>, <span class="st">"bottom"</span>)) <span class="sc">+</span></span>
-<span id="annotated-cell-10-62"><a href="#annotated-cell-10-62" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_layout</span>(<span class="at">scale =</span> <span class="fl">0.75</span>)</span>
-<span id="annotated-cell-10-63"><a href="#annotated-cell-10-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-10-64"><a href="#annotated-cell-10-64" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Return value</span></span>
-<span id="annotated-cell-10-65"><a href="#annotated-cell-10-65" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(eez_map) </span>
-<span id="annotated-cell-10-66"><a href="#annotated-cell-10-66" aria-hidden="true" tabindex="-1"></a>}</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-12"><pre class="sourceCode r code-annotation-code code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-12-1"><a href="#annotated-cell-12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define function for visualizing eez priority zones for aquaculture</span></span>
+<span id="annotated-cell-12-2"><a href="#annotated-cell-12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-12-3"><a href="#annotated-cell-12-3" aria-hidden="true" tabindex="-1"></a>priority_eez <span class="ot">&lt;-</span> <span class="cf">function</span>(species, temp_min, temp_max,</span>
+<span id="annotated-cell-12-4"><a href="#annotated-cell-12-4" aria-hidden="true" tabindex="-1"></a>                         depth_min, depth_max, </span>
+<span id="annotated-cell-12-5"><a href="#annotated-cell-12-5" aria-hidden="true" tabindex="-1"></a>                         eez, depth_sst_rast</span>
+<span id="annotated-cell-12-6"><a href="#annotated-cell-12-6" aria-hidden="true" tabindex="-1"></a>                        ) {</span>
+<span id="annotated-cell-12-7"><a href="#annotated-cell-12-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-12-8"><a href="#annotated-cell-12-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Define rcl for suitable depth &amp; temp</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="1">1</button><span id="annotated-cell-12-9" class="code-annotation-target"><a href="#annotated-cell-12-9" aria-hidden="true" tabindex="-1"></a>    rcl_depth <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(</span>
+<span id="annotated-cell-12-10"><a href="#annotated-cell-12-10" aria-hidden="true" tabindex="-1"></a>        <span class="sc">-</span><span class="cn">Inf</span>,      depth_min, <span class="dv">0</span>,   </span>
+<span id="annotated-cell-12-11"><a href="#annotated-cell-12-11" aria-hidden="true" tabindex="-1"></a>        depth_min, depth_max, <span class="dv">1</span>,   </span>
+<span id="annotated-cell-12-12"><a href="#annotated-cell-12-12" aria-hidden="true" tabindex="-1"></a>        depth_max, <span class="cn">Inf</span>,       <span class="dv">0</span>    </span>
+<span id="annotated-cell-12-13"><a href="#annotated-cell-12-13" aria-hidden="true" tabindex="-1"></a>    ), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="annotated-cell-12-14"><a href="#annotated-cell-12-14" aria-hidden="true" tabindex="-1"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="2">2</button><span id="annotated-cell-12-15" class="code-annotation-target"><a href="#annotated-cell-12-15" aria-hidden="true" tabindex="-1"></a>    rcl_temp <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(</span>
+<span id="annotated-cell-12-16"><a href="#annotated-cell-12-16" aria-hidden="true" tabindex="-1"></a>        <span class="sc">-</span><span class="cn">Inf</span>,     temp_min, <span class="dv">0</span>,    </span>
+<span id="annotated-cell-12-17"><a href="#annotated-cell-12-17" aria-hidden="true" tabindex="-1"></a>        temp_min, temp_max, <span class="dv">1</span>,   </span>
+<span id="annotated-cell-12-18"><a href="#annotated-cell-12-18" aria-hidden="true" tabindex="-1"></a>        temp_max, <span class="cn">Inf</span>,      <span class="dv">0</span>    </span>
+<span id="annotated-cell-12-19"><a href="#annotated-cell-12-19" aria-hidden="true" tabindex="-1"></a>    ), <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="annotated-cell-12-20"><a href="#annotated-cell-12-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-12-21"><a href="#annotated-cell-12-21" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Reclassify depth and temp areas to suitable (1) or not (0) for species</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="3">3</button><span id="annotated-cell-12-22" class="code-annotation-target"><a href="#annotated-cell-12-22" aria-hidden="true" tabindex="-1"></a>    habitat_depth <span class="ot">&lt;-</span> <span class="fu">classify</span>(depth_sst_rast[[<span class="dv">1</span>]], <span class="at">rcl =</span> rcl_depth)</span>
+<span id="annotated-cell-12-23"><a href="#annotated-cell-12-23" aria-hidden="true" tabindex="-1"></a>    habitat_temp <span class="ot">&lt;-</span> <span class="fu">classify</span>(depth_sst_rast[[<span class="dv">2</span>]], <span class="at">rcl =</span> rcl_temp)</span>
+<span id="annotated-cell-12-24"><a href="#annotated-cell-12-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-12-25"><a href="#annotated-cell-12-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Create raster of habitat with suitable depth and temp</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="4">4</button><span id="annotated-cell-12-26" class="code-annotation-target"><a href="#annotated-cell-12-26" aria-hidden="true" tabindex="-1"></a>    species_habitat <span class="ot">&lt;-</span> habitat_depth <span class="sc">*</span> habitat_temp</span>
+<span id="annotated-cell-12-27"><a href="#annotated-cell-12-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">levels</span>(species_habitat) <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="annotated-cell-12-28"><a href="#annotated-cell-12-28" aria-hidden="true" tabindex="-1"></a>        <span class="at">value =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>,</span>
+<span id="annotated-cell-12-29"><a href="#annotated-cell-12-29" aria-hidden="true" tabindex="-1"></a>        <span class="at">label =</span> <span class="fu">c</span>(<span class="st">"Not Suitable"</span>, <span class="st">"Suitable"</span>)</span>
+<span id="annotated-cell-12-30"><a href="#annotated-cell-12-30" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="annotated-cell-12-31"><a href="#annotated-cell-12-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-12-32"><a href="#annotated-cell-12-32" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Turn suitable habitat into area km2 (instead of degrees)</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="5">5</button><span id="annotated-cell-12-33" class="code-annotation-target"><a href="#annotated-cell-12-33" aria-hidden="true" tabindex="-1"></a>    habitat_cell_size <span class="ot">&lt;-</span> <span class="fu">cellSize</span>(species_habitat, <span class="at">unit =</span> <span class="st">'km'</span>)</span>
+<span id="annotated-cell-12-34"><a href="#annotated-cell-12-34" aria-hidden="true" tabindex="-1"></a>    suitable_area <span class="ot">=</span> species_habitat <span class="sc">*</span> habitat_cell_size</span>
+<span id="annotated-cell-12-35"><a href="#annotated-cell-12-35" aria-hidden="true" tabindex="-1"></a>    <span class="fu">names</span>(suitable_area) <span class="ot">&lt;-</span> <span class="st">"suitable_area_km2"</span></span>
+<span id="annotated-cell-12-36"><a href="#annotated-cell-12-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-12-37"><a href="#annotated-cell-12-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Rasterize eez regions</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="6">6</button><span id="annotated-cell-12-38" class="code-annotation-target"><a href="#annotated-cell-12-38" aria-hidden="true" tabindex="-1"></a>    eez_rast <span class="ot">&lt;-</span> <span class="fu">rasterize</span>(eez, species_habitat, <span class="at">field =</span> <span class="st">'rgn'</span>)</span>
+<span id="annotated-cell-12-39"><a href="#annotated-cell-12-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-12-40"><a href="#annotated-cell-12-40" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Calculate priority eez by most suitable area</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="7">7</button><span id="annotated-cell-12-41" class="code-annotation-target"><a href="#annotated-cell-12-41" aria-hidden="true" tabindex="-1"></a>    eez_priority <span class="ot">=</span> <span class="fu">zonal</span>(suitable_area, eez_rast, <span class="at">fun =</span> <span class="st">'sum'</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="annotated-cell-12-42"><a href="#annotated-cell-12-42" aria-hidden="true" tabindex="-1"></a>      <span class="fu">arrange</span>(<span class="fu">desc</span>(suitable_area_km2))</span>
+<span id="annotated-cell-12-43"><a href="#annotated-cell-12-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-12-44"><a href="#annotated-cell-12-44" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Join geometry to eez_priority zones </span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="8">8</button><span id="annotated-cell-12-45" class="code-annotation-target"><a href="#annotated-cell-12-45" aria-hidden="true" tabindex="-1"></a>    eez_priority_zones <span class="ot">&lt;-</span> eez <span class="sc">|&gt;</span></span>
+<span id="annotated-cell-12-46"><a href="#annotated-cell-12-46" aria-hidden="true" tabindex="-1"></a>      <span class="fu">left_join</span>(eez_priority, <span class="at">by =</span> <span class="st">"rgn"</span>)</span>
+<span id="annotated-cell-12-47"><a href="#annotated-cell-12-47" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="annotated-cell-12-48"><a href="#annotated-cell-12-48" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Create map for priority eez zones</span></span>
+<span id="annotated-cell-12-49"><a href="#annotated-cell-12-49" aria-hidden="true" tabindex="-1"></a>    title <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"Priority EEZ for"</span>, species, <span class="st">"</span><span class="sc">\n</span><span class="st">based on suitable habitat area"</span>) </span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="9">9</button><span id="annotated-cell-12-50" class="code-annotation-target"><a href="#annotated-cell-12-50" aria-hidden="true" tabindex="-1"></a>    eez_map <span class="ot">&lt;-</span> <span class="fu">tm_basemap</span>(<span class="at">server =</span> <span class="st">"Esri.OceanBasemap"</span>) <span class="sc">+</span></span>
+<span id="annotated-cell-12-51"><a href="#annotated-cell-12-51" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_graticules</span>(<span class="at">alpha=</span><span class="fl">0.75</span>) <span class="sc">+</span></span>
+<span id="annotated-cell-12-52"><a href="#annotated-cell-12-52" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_shape</span>(eez_priority_zones) <span class="sc">+</span></span>
+<span id="annotated-cell-12-53"><a href="#annotated-cell-12-53" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_polygons</span>(<span class="at">fill=</span><span class="st">'suitable_area_km2'</span>,</span>
+<span id="annotated-cell-12-54"><a href="#annotated-cell-12-54" aria-hidden="true" tabindex="-1"></a>                            <span class="at">fill_alpha=</span><span class="fl">0.5</span>,</span>
+<span id="annotated-cell-12-55"><a href="#annotated-cell-12-55" aria-hidden="true" tabindex="-1"></a>                            <span class="at">fill.scale =</span> <span class="fu">tm_scale_continuous</span>(<span class="at">values=</span><span class="st">'brewer.blues'</span>),</span>
+<span id="annotated-cell-12-56"><a href="#annotated-cell-12-56" aria-hidden="true" tabindex="-1"></a>                            <span class="at">fill.legend =</span> <span class="fu">tm_legend</span>(<span class="at">title=</span><span class="st">"Suitable area in EEZ </span><span class="sc">\n</span><span class="st">(km²)"</span>)) <span class="sc">+</span></span>
+<span id="annotated-cell-12-57"><a href="#annotated-cell-12-57" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_text</span>(<span class="st">'rgn_key'</span>) <span class="sc">+</span></span>
+<span id="annotated-cell-12-58"><a href="#annotated-cell-12-58" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_shape</span>(species_habitat) <span class="sc">+</span></span>
+<span id="annotated-cell-12-59"><a href="#annotated-cell-12-59" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_raster</span>(<span class="at">col.scale =</span> <span class="fu">tm_scale_categorical</span>(<span class="at">levels =</span> <span class="st">"Suitable"</span>, <span class="at">values =</span> <span class="st">"#f7f319"</span>, <span class="at">value.na=</span><span class="st">"#00000000"</span>),</span>
+<span id="annotated-cell-12-60"><a href="#annotated-cell-12-60" aria-hidden="true" tabindex="-1"></a>                          <span class="at">col.legend =</span> <span class="fu">tm_legend</span>(<span class="st">"Habitat status"</span>, <span class="at">na.show =</span> <span class="cn">FALSE</span>)) <span class="sc">+</span></span>
+<span id="annotated-cell-12-61"><a href="#annotated-cell-12-61" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_title_out</span>(title, <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">"center"</span>, <span class="st">"top"</span>, <span class="at">pos.v =</span> <span class="st">"bottom"</span>)) <span class="sc">+</span></span>
+<span id="annotated-cell-12-62"><a href="#annotated-cell-12-62" aria-hidden="true" tabindex="-1"></a>                <span class="fu">tm_layout</span>(<span class="at">scale =</span> <span class="fl">0.75</span>)</span>
+<span id="annotated-cell-12-63"><a href="#annotated-cell-12-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-12-64"><a href="#annotated-cell-12-64" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Return map and suitable area </span></span>
+<span id="annotated-cell-12-65"><a href="#annotated-cell-12-65" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(<span class="fu">list</span>(</span>
+<span id="annotated-cell-12-66"><a href="#annotated-cell-12-66" aria-hidden="true" tabindex="-1"></a>    <span class="at">map =</span> eez_map,</span>
+<span id="annotated-cell-12-67"><a href="#annotated-cell-12-67" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> eez_priority</span>
+<span id="annotated-cell-12-68"><a href="#annotated-cell-12-68" aria-hidden="true" tabindex="-1"></a>    ))</span>
+<span id="annotated-cell-12-69"><a href="#annotated-cell-12-69" aria-hidden="true" tabindex="-1"></a>}</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-10" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-12" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-10" data-code-lines="9" data-code-annotation="1">First, a reclassification table (rcl) is created based on the maximum and minimum suitable depth. Suitable depth is assigned 1, depth outside of the range is assigned 0<br>
+<span data-code-cell="annotated-cell-12" data-code-lines="9" data-code-annotation="1">First, a reclassification table (rcl) is created based on the maximum and minimum suitable depth. Suitable depth is assigned 1, depth outside of the range is assigned 0<br>
 </span>
 </dd>
-<dt data-target-cell="annotated-cell-10" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-12" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-10" data-code-lines="15" data-code-annotation="2">A second rcl is defined for the maximum and minimum depth<br>
+<span data-code-cell="annotated-cell-12" data-code-lines="15" data-code-annotation="2">A second rcl is defined for the maximum and minimum depth<br>
 </span>
 </dd>
-<dt data-target-cell="annotated-cell-10" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-12" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-10" data-code-lines="22" data-code-annotation="3">The depth and temperature raster layers are reclassified according to the respective rcl</span>
+<span data-code-cell="annotated-cell-12" data-code-lines="22" data-code-annotation="3">The depth and temperature raster layers are reclassified according to the respective rcl</span>
 </dd>
-<dt data-target-cell="annotated-cell-10" data-target-annotation="4">4</dt>
+<dt data-target-cell="annotated-cell-12" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-10" data-code-lines="26" data-code-annotation="4">Suitable habitat is determined by multiplying the rasters together. Values are relabeled “Not Suitable” (0) or “Suitable” (1)</span>
+<span data-code-cell="annotated-cell-12" data-code-lines="26" data-code-annotation="4">Suitable habitat is determined by multiplying the rasters together. Values are relabeled “Not Suitable” (0) or “Suitable” (1)</span>
 </dd>
-<dt data-target-cell="annotated-cell-10" data-target-annotation="5">5</dt>
+<dt data-target-cell="annotated-cell-12" data-target-annotation="5">5</dt>
 <dd>
-<span data-code-cell="annotated-cell-10" data-code-lines="33" data-code-annotation="5">Suitable area is calculated in kilometers</span>
+<span data-code-cell="annotated-cell-12" data-code-lines="33" data-code-annotation="5">Suitable area is calculated in kilometers</span>
 </dd>
-<dt data-target-cell="annotated-cell-10" data-target-annotation="6">6</dt>
+<dt data-target-cell="annotated-cell-12" data-target-annotation="6">6</dt>
 <dd>
-<span data-code-cell="annotated-cell-10" data-code-lines="38" data-code-annotation="6">The EEZ data is converted from a vector to a raster matching the species habitat specifications</span>
+<span data-code-cell="annotated-cell-12" data-code-lines="38" data-code-annotation="6">The EEZ data is converted from a vector to a raster matching the species habitat specifications</span>
 </dd>
-<dt data-target-cell="annotated-cell-10" data-target-annotation="7">7</dt>
+<dt data-target-cell="annotated-cell-12" data-target-annotation="7">7</dt>
 <dd>
-<span data-code-cell="annotated-cell-10" data-code-lines="41" data-code-annotation="7">Priority zones are calculated by the most suitable area within each region</span>
+<span data-code-cell="annotated-cell-12" data-code-lines="41" data-code-annotation="7">Priority zones are calculated and sorted by the most suitable area within each region</span>
 </dd>
-<dt data-target-cell="annotated-cell-10" data-target-annotation="8">8</dt>
+<dt data-target-cell="annotated-cell-12" data-target-annotation="8">8</dt>
 <dd>
-<span data-code-cell="annotated-cell-10" data-code-lines="44" data-code-annotation="8">The calculated suitable area is joined to the eez geometry for mapping</span>
+<span data-code-cell="annotated-cell-12" data-code-lines="45" data-code-annotation="8">The calculated suitable area is joined to the eez geometry for mapping</span>
 </dd>
-<dt data-target-cell="annotated-cell-10" data-target-annotation="9">9</dt>
+<dt data-target-cell="annotated-cell-12" data-target-annotation="9">9</dt>
 <dd>
-<span data-code-cell="annotated-cell-10" data-code-lines="49" data-code-annotation="9">The priority eez zones and suitable area are plotted onto a basemap</span>
+<span data-code-cell="annotated-cell-12" data-code-lines="50" data-code-annotation="9">The priority eez zones and suitable area are plotted onto a basemap</span>
 </dd>
 </dl>
 </div>
@@ -556,32 +584,18 @@ div.csl-indent {
 <h2 class="anchored" data-anchor-id="calculate-priority-eez-regions-for-oyster-aquaculture">Calculate priority EEZ regions for oyster aquaculture</h2>
 <p>For oysters, research has shown that optimal growing conditions for oysters are a sea surface temperature of 11-30°C and depth of 0-70 meters below sea level.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">priority_eez</span>(<span class="at">species=</span><span class="st">'oyster'</span>,</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>                         <span class="at">temp_min =</span> <span class="dv">11</span>, <span class="at">temp_max =</span> <span class="dv">30</span>, </span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>                         <span class="at">depth_min =</span> <span class="sc">-</span><span class="dv">70</span>, <span class="at">depth_max =</span> <span class="dv">0</span>,</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>                         <span class="at">depth_sst_rast =</span> depth_sst,</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>                         <span class="at">eez =</span> eez</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>                        )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>oyster_priority <span class="ot">&lt;-</span> <span class="fu">priority_eez</span>(<span class="at">species=</span><span class="st">'oyster'</span>,</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>                                <span class="at">temp_min =</span> <span class="dv">11</span>, <span class="at">temp_max =</span> <span class="dv">30</span>, </span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>                                <span class="at">depth_min =</span> <span class="sc">-</span><span class="dv">70</span>, <span class="at">depth_max =</span> <span class="dv">0</span>,</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>                                <span class="at">depth_sst_rast =</span> depth_sst,</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>                                <span class="at">eez =</span> eez</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>                                )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</div>
-</div>
-</section>
-<section id="calculate-priority-eez-regions-for-red-abalone-aquaculture" class="level2">
-<h2 class="anchored" data-anchor-id="calculate-priority-eez-regions-for-red-abalone-aquaculture">Calculate priority EEZ regions for red abalone aquaculture</h2>
-<p>Red abalone are another potential species of interest for marine aquaculture. Their optimal conditions are a sea surface temperature between 8-18°C and a depth of 0-24 meters below sea level <a href="https://www.sealifebase.ca/summary/Haliotis-rufescens.html">SeaLifeBase</a>.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check suitable habitat for red abalone</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">priority_eez</span>(<span class="at">species=</span><span class="st">'red abalone'</span>,</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>                         <span class="at">temp_min =</span> <span class="dv">8</span>, <span class="at">temp_max =</span> <span class="dv">18</span>, </span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>                         <span class="at">depth_min =</span> <span class="sc">-</span><span class="dv">24</span>, <span class="at">depth_max =</span> <span class="dv">0</span>,</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>                         <span class="at">depth_sst_rast =</span> depth_sst,</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>                         <span class="at">eez =</span> eez</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>                        )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold">
+<summary>Display oyster results</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(oyster_priority<span class="sc">$</span>map)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
@@ -589,22 +603,131 @@ div.csl-indent {
 </figure>
 </div>
 </div>
+<details class="code-fold">
+<summary>Display oyster results</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  oyster_priority<span class="sc">$</span>data,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">digits =</span> <span class="dv">2</span>,                          </span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Region"</span>, <span class="st">"Total Suitable Area (km²)"</span>), </span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"r"</span>),</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Suitable Oyster Area by Region"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="st">"striped"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="table table-striped caption-top table-sm small">
+<caption>Suitable Oyster Area by Region</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Region</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Total Suitable Area (km²)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Central California</td>
+<td style="text-align: right;">4373.56</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Southern California</td>
+<td style="text-align: right;">3329.90</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Washington</td>
+<td style="text-align: right;">3091.52</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Oregon</td>
+<td style="text-align: right;">1395.73</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Northern California</td>
+<td style="text-align: right;">323.91</td>
+</tr>
+</tbody>
+</table>
 </div>
+</div>
+<section id="oyster-results-interpretation" class="level3">
+<h3 class="anchored" data-anchor-id="oyster-results-interpretation">Oyster Results Interpretation</h3>
+<p>From the oyster map, the Central California coast appears to be the highest priority zone for potential oyster aquaculture, as this region contains more than 4,000 square kilometers of habitat with suitable sea surface temperature and depth for optimal oyster growth. The Southern Californian coast and Washington coast are the next highest priority areas, as they have close to 3,000 square kilometers of suitable area. Northern California has the least amount of suitable habitat at just over 300 square kilometers.</p>
 </section>
-<section id="map-interpretation" class="level2">
-<h2 class="anchored" data-anchor-id="map-interpretation">Map Interpretation</h2>
-<section id="oysters" class="level3">
-<h3 class="anchored" data-anchor-id="oysters">Oysters</h3>
-<p>From the oyster map, the Central California coast appears to be the highest priority zone for potential oyster aquaculture, as this region contains more than 4,000 square kilometers of habitat with suitable sea surface temperature and depth for optimal oyster growth. The Southern Californian coast and Washington coast are the next highest priority areas, as they have close to 3,000 square kilometers of suitable area.</p>
 </section>
-<section id="red-abalone" class="level3">
-<h3 class="anchored" data-anchor-id="red-abalone">Red Abalone</h3>
-<p>The red abalone map suggests the Washington coast is the highest priority EEZ, with over 2,000 square kilometers of suitable area for red abalone species. The Central Californian coast ranks second with over 1,500 square km.</p>
+<section id="calculate-priority-eez-regions-for-red-abalone-aquaculture" class="level2">
+<h2 class="anchored" data-anchor-id="calculate-priority-eez-regions-for-red-abalone-aquaculture">Calculate priority EEZ regions for red abalone aquaculture</h2>
+<p>Red abalone are another potential species of interest for marine aquaculture. Their optimal conditions are a sea surface temperature between 8-18°C and a depth of 0-24 meters below sea level <a href="https://www.sealifebase.ca/summary/Haliotis-rufescens.html">SeaLifeBase</a>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check suitable habitat for red abalone</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>red_abalone_priority <span class="ot">&lt;-</span> <span class="fu">priority_eez</span>(<span class="at">species=</span><span class="st">'red abalone'</span>,</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">temp_min =</span> <span class="dv">8</span>, <span class="at">temp_max =</span> <span class="dv">18</span>, </span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">depth_min =</span> <span class="sc">-</span><span class="dv">24</span>, <span class="at">depth_max =</span> <span class="dv">0</span>,</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">depth_sst_rast =</span> depth_sst,</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">eez =</span> eez</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>                                    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Display red abalone results</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(red_abalone_priority<span class="sc">$</span>map)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Display red abalone results</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  red_abalone_priority<span class="sc">$</span>data,</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">digits =</span> <span class="dv">2</span>,                          </span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Region"</span>, <span class="st">"Total Suitable Area (km²)"</span>), </span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"r"</span>),</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Suitable Red Abalone Area by Region"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">kable_styling</span>(<span class="at">bootstrap_options =</span> <span class="st">"striped"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="table table-striped caption-top table-sm small">
+<caption>Suitable Red Abalone Area by Region</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Region</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Total Suitable Area (km²)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Washington</td>
+<td style="text-align: right;">2471.82</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Central California</td>
+<td style="text-align: right;">1396.90</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Oregon</td>
+<td style="text-align: right;">950.15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Southern California</td>
+<td style="text-align: right;">819.48</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Northern California</td>
+<td style="text-align: right;">569.72</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="red-abalone-results-interpretation" class="level3">
+<h3 class="anchored" data-anchor-id="red-abalone-results-interpretation">Red Abalone Results Interpretation</h3>
+<p>The red abalone map suggests the Washington coast is the highest priority EEZ, with almost 2,500 square kilometers of suitable area for red abalone species. The Central Californian coast ranks second with almost 1,500 square km. Northern California has the least amount of suitable area at just over 550 square kilometers.</p>
 </section>
-<section id="map-limitations-future-directions" class="level3">
-<h3 class="anchored" data-anchor-id="map-limitations-future-directions">Map Limitations &amp; Future Directions</h3>
-<p>It is important to note, suitable habitat was determined solely by appropriate sea surface temperature and depth. While this is an initial step towards assessing places of interest for marine aquaculture, it does not take into account other limiting factors like the species impact on the local habitat, who owns the coastline/waters with suitable habitat, and the protected status of the area (e.g.&nbsp;MPAs). For example, the model highlights Washington Coast’s as having the most area of suitable habitat for red abalone, but it does not account for the fact that Washington is outside of the red abalone’s native range. Potential affects for the native, endangered Pinto abalone would have to be taken into consideration before introducing red abalone aquaculture (<span class="citation" data-cites="wdfwpinto">Washington Department of Fish and Wildlife (<a href="#ref-wdfwpinto" role="doc-biblioref">n.d.</a>)</span>). Future directions of the project could be incorporating these other factors into determining priority locations for aquaculture at a finer scale.</p>
 </section>
+<section id="map-limitations-future-directions" class="level2">
+<h2 class="anchored" data-anchor-id="map-limitations-future-directions">Map Limitations &amp; Future Directions</h2>
+<p>It is important to note, suitable habitat was determined solely by appropriate sea surface temperature and depth for the given species. While this is an initial step towards assessing places of interest for marine aquaculture, it does not take into account other limiting factors like the species impact on the local habitat, who owns the coastline/waters with suitable habitat, and the protected status of the area (e.g.&nbsp;MPAs). For example, the model highlights Washington Coast’s as having the most area of suitable habitat for red abalone, but it does not account for the fact that Washington is outside of the red abalone’s native range. Potential affects for the native, endangered Pinto abalone would have to be taken into consideration before introducing red abalone aquaculture (<span class="citation" data-cites="wdfwpinto">Washington Department of Fish and Wildlife (<a href="#ref-wdfwpinto" role="doc-biblioref">n.d.</a>)</span>). Future directions of the project could be incorporating these other factors into determining priority locations for aquaculture at a finer scale.</p>
 </section>
 <section id="data-citations" class="level2">
 <h2 class="anchored" data-anchor-id="data-citations">Data Citations</h2>

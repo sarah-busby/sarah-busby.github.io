@@ -18,14 +18,14 @@
     "href": "posts/2026-11-24-prioritizing-aquaculture/index.html#background",
     "title": "Prioritizing Potential Areas for Aquaculture",
     "section": "Background",
-    "text": "Background\nAs the global population rises and protein demand increases, marine aquaculture may prove a more sustainable protein source than land-based meat production (Gentry et al. 2017). Still, despite the potential of marine aquaculture, more work is needed to characterize and identify potential growing areas."
+    "text": "Background\nAs the global population rises and protein demand increases, marine aquaculture may prove a more sustainable protein source than land-based meat production (Gentry et al. 2017). Still, despite the potential of marine aquaculture, more work is needed to characterize and identify potential growing areas. Currently in the United States, less than 10% of total domestic seafood production comes from marine aquaculture, while marine aquaculture takes up less than 0.01% of space in the US’s Exclusive Economic Zone (The Nature Conservancy 2025). The Exclusive Economic Zone (EEZ) describes the area of sea where the US and other coastal nations have jurisdiction over natural resources (National Oceanic and Atmospheric Administration 2026). Characterizing areas in the US’s EEZ suitable for aquaculture could help direct resources to places with the most potential for aquaculture expansion."
   },
   {
     "objectID": "posts/2026-11-24-prioritizing-aquaculture/index.html#research-statement",
     "href": "posts/2026-11-24-prioritizing-aquaculture/index.html#research-statement",
     "title": "Prioritizing Potential Areas for Aquaculture",
     "section": "Research Statement",
-    "text": "Research Statement\nIn this project, I develop a workflow to assess priority exclusive economic zones (EEZs) along the West Coast of the United States for potential aquaculture species based on the amount of suitable growing area. Suitable habitat is characterized as areas with appropriate average sea surface temperature (SST) and ocean depth for a given species. This analysis will map priority zones for oyster and red abalone species, and provide a workflow to assess zones for other marine species given a species’ suitable range of sea surface temperature and depth."
+    "text": "Research Statement\nIn this project, I develop a workflow to assess priority areas in the Exclusive Economic Zone along the West Coast of the United States for potential aquaculture species based on the amount of suitable growing area. Suitable habitat is characterized as areas with appropriate average sea surface temperature (SST) and ocean depth for a given species. This analysis will map priority zones for oyster and red abalone species, and provide a workflow to assess zones for other marine species given a species’ suitable range of sea surface temperature and depth."
   },
   {
     "objectID": "posts/2026-11-24-prioritizing-aquaculture/index.html#about-the-data",
